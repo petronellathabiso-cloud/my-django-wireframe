@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f0f2f5;
+        }
+        .header {
+            background: #1a4d8c;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .back-link {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            resize: vertical;
+        }
+        button {
+            background: #27ae60;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #219150;
+        }
+        .comment-list {
+            margin-top: 20px;
+        }
+        .comment {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/" class="back-link">←</a>
+    <h2>Register a report</h2>
+</div>
+
+<div class="container">
+    <p>Register your report below</p>
+    <textarea id="commentInput" placeholder="Write your service delivery issue here .Note that this is PUBLIC!"></textarea>
+    <button onclick="submitComment()">Submit</button>
+
+    <div class="comment-list" id="commentList"></div>
+</div>
+
+<script>
+    function submitComment() {
+        const input = document.getElementById('commentInput');
+        const comment = input.value.trim();
+        if (comment === '') return alert("Please type something before submitting!");
+        
+        const commentDiv = document.createElement('div');
+        commentDiv.className = 'comment';
+        commentDiv.textContent = comment;
+
+        document.getElementById('commentList').prepend(commentDiv);
+        input.value = '';
+    }
+</script>
+
+</body>
+</html>
